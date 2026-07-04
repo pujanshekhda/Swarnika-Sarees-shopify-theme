@@ -1,0 +1,375 @@
+{% schema %}
+{
+  "name": "Category Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Elegantly Yours"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "CATEGORY"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Slider"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+.slider-main{
+  background-color:#FFFBF7;
+}
+
+.slider-heading{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:25px;
+  color:#2B3A34;
+}
+
+.category-slider{
+  position:relative;
+  overflow:hidden;
+  max-width:1400px;
+  margin:auto;
+  
+}
+
+.category-track{
+  display:flex;
+  gap:20px;
+  transition:transform .6s ease;
+  will-change:transform;
+}
+
+.category-card{
+  flex:0 0 calc(25% - 15px);
+}
+
+.category-card-inner{
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.category-card img{
+  width:100%;
+  height:434px;
+  object-fit:cover;
+}
+
+.category-label{
+  position:absolute;
+  bottom:14%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#2B3A34;
+  color:#fff;
+  padding:10px 20px;
+  border-radius:1rem;
+  font-size:13px;
+  letter-spacing:1px;
+  text-decoration:none;
+}
+
+.slider-arrow{
+  position:absolute;
+  top:50%;
+  {% comment %} transform:translateY(-50%) scale(.9); {% endcomment %}
+  background:#2B3A34;
+  color:#E6C65C;
+  border:none;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+  pointer-events:none;
+}
+
+.prev{
+  left: 10px;   
+  transform: translate(-50%, -50%);
+}
+
+.next{
+  right: 10px;
+  transform: translate(50%, -50%);
+}
+
+.category-slider:hover .slider-arrow.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(-50%) scale(1);
+  pointer-events:auto;
+}
+
+
+
+/* ✅ 1920px (LARGE SCREEN) */
+@media(min-width:1920px){
+
+  .category-slider{
+    max-width:1800px;
+  }
+
+  .category-track{
+    gap:30px;
+  }
+
+  .category-card{
+    flex:0 0 calc(25% - 10px); /* 5 cards */
+  }
+
+  .category-card img{
+    width: 100%;
+    height: auto;
+    min-height:600px;
+  }
+
+  .category-track{
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    transform:none !important;
+    scrollbar-width:none;
+    padding:0 16px;
+    gap:16px;
+    scroll-padding-left:16px;
+    scroll-padding-right:16px;
+  }
+
+  .category-track::-webkit-scrollbar{display:none;}
+
+  .slider-heading{
+    font-size:40px;
+    margin-bottom:40px;
+  }
+
+  .slider-arrow{
+    width:55px;
+    height:55px;
+  }
+
+}
+
+
+/* ✅ 1024px (DESKTOP SCREEN) */
+@media(max-width:1024px){
+ .category-card {
+        flex: 0 0 calc(59% - 10px);
+    }
+  .category-slider {
+    margin: 20px;
+ }
+
+  .category-card img {
+        width: 100%;
+        height: 100%;
+        max-height: 700px;
+        object-fit: cover;
+  } 
+  .category-track{
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    transform:none !important;
+    scrollbar-width:none;
+    padding:0 16px;
+    gap:16px;
+    scroll-padding-left:16px;
+    scroll-padding-right:16px;
+  }
+
+  .category-track::-webkit-scrollbar{display:none;}
+}
+
+/* ✅ 768px (TABLET SCREEN) */
+@media(max-width:768px){
+
+  .slider-arrow{display:none;}
+
+  .category-track{
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    transform:none !important;
+    scrollbar-width:none;
+    padding:0 16px;
+    gap:16px;
+    scroll-padding-left:16px;
+    scroll-padding-right:16px;
+  }
+
+  .category-track::-webkit-scrollbar{display:none;}
+
+  .category-card{
+    flex:0 0 85%;
+    scroll-snap-align:start;
+  }
+
+  .category-card img{
+    height:auto;
+  }
+}
+
+/* ✅ 425px (MOBILE SCREEN) */
+@media(max-width:425px){
+  .category-track{
+    padding:0 12px;
+    gap:12px;
+    scroll-padding-left:12px;
+    scroll-padding-right:12px;
+  }
+
+  .category-card{
+    flex:0 0 90%;
+  }
+}
+
+/* ✅ 375px (SMALL MOBILE SCREEN) */
+@media(max-width:375px){
+  .category-track{
+    padding:0 10px;
+    gap:10px;
+    scroll-padding-left:10px;
+    scroll-padding-right:10px;
+  }
+
+  .category-card{
+    flex:0 0 95%;
+  }
+
+  .slider-heading{
+    font-size:22px;
+  }
+}
+
+</style>
+
+<div class="slider-main">
+  <h2 class="slider-heading">{{ section.settings.heading }}</h2>
+
+  <div class="category-slider">
+
+    <button class="slider-arrow prev">&#10094;</button>
+
+    <div class="category-track">
+      {% for block in section.blocks %}
+        <div class="category-card">
+          <div class="category-card-inner">
+            {% if block.settings.image %}
+              <img src="{{ block.settings.image | image_url: width: 800 }}" alt="">
+            {% endif %}
+            <a href="{{ block.settings.link }}" class="category-label">
+              {{ block.settings.label }}
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <button class="slider-arrow next">&#10095;</button>
+
+  </div>
+</div>
+
+<script>
+document.querySelectorAll(".category-slider").forEach(slider => {
+
+  const track = slider.querySelector(".category-track");
+  const prevBtn = slider.querySelector(".prev");
+  const nextBtn = slider.querySelector(".next");
+
+  let currentIndex = 0;
+
+  function getCardsPerView(){
+    if(window.innerWidth <= 768) return 1;
+    if(window.innerWidth <= 1024) return 2;
+    if(window.innerWidth >= 1600) return 4;
+    return 4;
+  }
+
+  function getCardWidth(){
+    return slider.querySelector(".category-card").offsetWidth + 20;
+  }
+
+  function maxIndex(){
+    const totalCards = slider.querySelectorAll(".category-card").length;
+    return totalCards - getCardsPerView();
+  }
+
+  function updateArrows(){
+
+    prevBtn.classList.remove("show");
+    nextBtn.classList.remove("show");
+
+    if(window.innerWidth <= 768) return;
+
+    if(currentIndex > 0){
+      prevBtn.classList.add("show");
+    }
+
+    if(currentIndex < maxIndex()){
+      nextBtn.classList.add("show");
+    }
+  }
+
+  function slide(){
+    track.style.transform = `translateX(-${currentIndex * getCardWidth()}px)`;
+    updateArrows();
+  }
+
+  nextBtn.addEventListener("click", () => {
+    if(currentIndex < maxIndex()){
+      currentIndex++;
+      slide();
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    if(currentIndex > 0){
+      currentIndex--;
+      slide();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    currentIndex = 0;
+    track.style.transform = "translateX(0)";
+    updateArrows();
+  });
+
+  updateArrows();
+
+});
+</script>

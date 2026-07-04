@@ -1,0 +1,105 @@
+<style>
+.pujan-usp-bar {
+    background: #2a3b34;
+    padding: 32px 0;
+    overflow: hidden;
+}
+
+.pujan-usp-wrapper{
+display:flex;
+width:max-content;
+gap:60px;
+animation:pujan-marquee 20s linear infinite;
+}
+
+.pujan-usp-item{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:14px;
+white-space:nowrap;
+}
+
+.pujan-usp-item img{
+width:18px;
+height:18px;
+}
+
+.slider-span {
+    font-size: 16px;
+    color: #cfc0ad;
+}
+
+@keyframes pujan-marquee{
+0%{
+transform:translateX(0);
+}
+100%{
+transform:translateX(-50%);
+}
+}
+
+.pujan-usp-bar:hover .pujan-usp-wrapper{
+animation-play-state:paused;
+}
+
+
+@media(max-width:768px){
+.pujan-usp-wrapper{
+gap:30px;
+}
+}
+</style>
+
+<div class="pujan-usp-bar">
+  <div class="pujan-usp-wrapper" id="pujan-marquee-{{ section.id }}">
+
+    {% for block in section.blocks %}
+      <div class="pujan-usp-item">
+        <img src="{{ block.settings.icon | img_url: '50x' }}">
+        <span class="slider-span">{{ block.settings.text }}</span>
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const marquee = document.querySelector("#pujan-marquee-{{ section.id }}");
+
+if(marquee){
+  marquee.innerHTML += marquee.innerHTML;
+}
+
+});
+</script>
+{% schema %}
+{
+  "name": "Pujan USP Bar",
+  "blocks":[
+    {
+      "type":"usp",
+      "name":"USP Item",
+      "settings":[
+        {
+          "type":"image_picker",
+          "id":"icon",
+          "label":"Icon"
+        },
+        {
+          "type":"text",
+          "id":"text",
+          "label":"Text"
+        }
+      ]
+    }
+  ],
+  "presets":[
+    {
+      "name":"Pujan USP Bar"
+    }
+  ]
+}
+{% endschema %}

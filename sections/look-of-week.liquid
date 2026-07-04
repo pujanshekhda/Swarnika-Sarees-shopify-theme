@@ -1,0 +1,170 @@
+<section class="look-week color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+
+    <h2 class="look-heading">{{ section.settings.heading }}</h2>
+
+    <div class="look-wrapper">
+
+      <!-- LEFT IMAGE -->
+      <div class="look-left">
+        <img src="{{ section.settings.main_image | image_url }}" alt="Look">
+      </div>
+
+      {% assign product = all_products[section.settings.product] %}
+
+      {% if product %}
+        <div class="look-right">
+          {% render 'card-product',
+            card_product: product,
+            media_aspect_ratio: 'portrait',
+            show_secondary_image: true,
+            show_vendor: false,
+            show_rating: true,
+            show_quick_add: true,
+            section_id: section.id
+          %}
+        </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.look-week{
+  padding:70px 20px;
+}
+
+.look-heading{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:50px;
+  font-family: serif;
+}
+
+.look-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:80px;
+  flex-wrap:wrap;
+}
+
+.look-left{
+  position:relative;
+}
+
+.look-left img{
+  max-width:550px;
+  width:100%;
+  border-radius:6px;
+}
+
+.look-week{
+  padding: 32px 0px;
+}
+
+.look-right{
+  max-width:350px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .look-wrapper{
+    flex-direction:column;
+    gap:30px;
+  }
+}
+</style>
+
+{% comment %} <script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const hotspot = document.querySelector(".hotspot");
+  const productCard = document.querySelector(".look-right");
+
+  if(hotspot && productCard){
+    hotspot.addEventListener("click", function(){
+      productCard.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+});
+</script> {% endcomment %}
+
+{% schema %}
+{
+  "name": "Look of the Week",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "background-1"
+    },
+
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p><strong>Look of this Week</strong></p>"
+    },
+
+    {
+      "type": "font_picker",
+      "id": "font_family",
+      "label": "Heading Font",
+      "default": "serif"
+    },
+
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font Size",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 34
+    },
+
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image"
+    },
+
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Select Product"
+    },
+
+    {
+      "type": "range",
+      "id": "dot_top",
+      "label": "Dot Top Position",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 40
+    },
+
+    {
+      "type": "range",
+      "id": "dot_left",
+      "label": "Dot Left Position",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 35
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "Look of the Week"
+    }
+  ]
+}
+{% endschema %}

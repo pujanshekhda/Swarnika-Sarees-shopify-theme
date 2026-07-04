@@ -1,0 +1,1 @@
+{"context":{"market":"in"},"parent":"product.json","sections":{"main":{"settings":{"media_size":"medium","constrain_to_viewport":false,"gallery_layout":"thumbnail_slider","media_position":"left","hide_variants":false,"enable_video_looping":false},"blocks":{"buy_buttons":{"settings":{"show_dynamic_checkout":false}}}}}}

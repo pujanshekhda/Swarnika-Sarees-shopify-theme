@@ -1,0 +1,92 @@
+<style>
+
+ .collection-slideshow{
+  display:flex;
+  overflow: hidden;
+ }
+
+ .slider{
+  display:block;
+  min-width:100%;
+   background: #fffbf7;
+ }
+
+ .desktopimage {
+    width: 100%;
+    height:auto;
+    max-width: 1920px;
+ }
+ .mobileimage{
+  display: none;
+ }
+ /* 700px ni niche mobile view image show thy and desktop image hide kari dav */
+@media (max-width: 700px){
+ .mobileimage{
+  display: block;
+  Width: 100%;
+ }
+ .desktopimage{
+ display: none;
+ }
+}
+
+/* 🔥 Remove side extra ma avti padding 425px thi 375px sudhi ma */
+@media (min-width:375px) and (max-width:425px){
+
+ .collection-slideshow .slider{
+  padding:0 !important;
+ }
+}
+
+</style>
+
+<div class="collection-slideshow">
+{% for block in section.blocks %}
+    <a href="{{ block.settings.collections.url }}" class="slider">
+<div class="responsive-banner">
+          {% if block.settings.desktop_image %}
+        <img src="{{ block.settings.desktop_image | image_url: width:1920 }}" alt="{{ block.settings.collections.title }}" class="desktopimage">
+        {% endif %}
+
+            {% if block.settings.mobile_image %}
+        <img src="{{ block.settings.mobile_image | image_url: width:1920 }}" alt="{{ block.settings.collections.title }}" class="mobileimage">
+        {% endif %}
+</div>
+        </a>
+    {% endfor %}
+</div>
+
+{% schema %}
+{
+"name": "slide-show",
+"settings": [],
+"blocks": [
+    {
+    "type": "Slide",
+    "name": "Slide",
+    "settings": [
+        {
+        "type": "image_picker",
+        "id": "desktop_image",
+        "label": "desktop Image"
+        },
+        {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile Image"
+        },
+        {
+        "type": "collection",
+        "id": "collections",
+        "label": "Slider Collection"
+        }
+    ]
+    }
+],
+"presets": [
+    {
+    "name": "Collection slideshow"
+    }
+]
+}
+{% endschema %}

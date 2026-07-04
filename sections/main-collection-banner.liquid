@@ -1,0 +1,109 @@
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .collection-hero__image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* DESKTOP maj dekhay */
+  /* athi em thy che ke ema mobileview hide and desktop view show thy che */
+  .mobile-only {
+    display: none !important;
+  }
+
+  .desktop-only {
+    display: block !important;
+  }
+
+  /* MOBILE maj dekhay */
+  /* athi em thy che ke ema mobileview show and desktop view hide rthty che */
+  @media screen and (max-width: 425px) {
+    .mobile-only {
+      display: block !important;
+    }
+
+    .desktop-only {
+      display: none !important;
+    }
+  }
+{%- endstyle -%}
+
+<div class="collection-hero color-{{ section.settings.color_scheme }} gradient">
+  <div class="collection-hero__inner page-width">
+    
+    <div class="collection-hero__text-wrapper">
+      <h1 class="collection-hero__title">
+        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+        {{ collection.title | escape }}
+      </h1>
+
+      {%- if section.settings.show_collection_description -%}
+        <div class="collection-hero__description rte">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_collection_image -%}
+      <div class="collection-hero__image-container media gradient">
+
+        <!-- DESKTOP IMAGE -->
+        <img
+          src="{{ collection.image | image_url: width: 1500 }}"
+          alt="desktop banner"
+          class="desktop-only"
+          loading="lazy"
+        >
+
+        <!-- MOBILE IMAGE (COLLECTION-WISE) -->
+        {% if collection.metafields.custom.mobile_image != blank %}
+          <img
+            src="{{ collection.metafields.custom.mobile_image | image_url: width: 750 }}"
+            alt="mobile banner"
+            class="mobile-only"
+            loading="lazy"
+          >
+        {% else %}
+          <!-- FALLBACK -->
+          <img
+            src="{{ collection.image | image_url: width: 750 }}"
+            alt="mobile fallback"
+            class="mobile-only"
+            loading="lazy"
+          >
+        {% endif %}
+
+      </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection Banner",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "Show description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": true,
+      "label": "Show image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

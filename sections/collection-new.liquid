@@ -1,0 +1,91 @@
+<style>
+.collection-list-container{{ section.id }}{
+width: 90vw;
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 0.7rem;
+justify-content: center;
+margin-left: auto;
+margin-right: auto;
+}
+
+.collection-image{{ section.id }}{
+width: 100%;
+height: auto;
+object-fit: cover;
+box-sizing: border-box;
+}
+
+.collection-list-heading{{ section.id }}{
+font-size: {{ section.settings.Headingfontsize }},
+}
+
+@media(max-width: 425px){
+.collection-list-container{{ section.id }}{
+    grid-template-columns: repeat(1, 1fr);
+}
+}
+</style>
+
+<div style="text-align: center;" class="collection-list-heading{{ section.id }}">
+{{ section.settings.heading }}
+</div>
+<div class="collection-list-container{{ section.id }}">
+  {% for block in section.blocks %}
+    
+    <a class="collection-link{{ section.id }}" href="{{ block.settings.collection_url }}">
+      
+      <img   class="collection-image{{ section.id }}"  src="{{ block.settings.collection_image | img_url: 'master' }}"  >
+
+    </a>
+
+  {% endfor %}
+</div>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    {
+        "type": "text",
+        "id": "heading",
+        "label": "Collection Heading",
+        "default": "<h2>explore collcetion</h2>"
+    },
+
+     {
+        "type": "range",
+        "id": "Headingfontsize",
+        "label": "Heading Font Size",
+        "min": 15,
+        "max": 100,
+        "step": 1,
+        "unit": "px",
+        "default": 15
+    },
+ ],
+  "blocks": [
+    {
+      "type": "collection-list",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Select image"
+        },
+        {
+          "type": "url",
+          "id": "collection_url",
+          "label": "Select collection link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list"
+    }
+  ]
+}
+{% endschema %}
